@@ -650,8 +650,8 @@ class API(TemplateView):
                     data[service.keyname] = this_service
 
         if self.action == "schedulexml":
-            start_date = date.today()
-            end_date = start_date + timedelta(days=7)
+            start_date = date.today() + timedelta(days=-7)
+            end_date = start_date + timedelta(days=28)
             service = self.svc
 
             date_range = [start_date, end_date]
