@@ -9,7 +9,7 @@
                 <Time>{{ showing.start|date:"Hi" }}</Time>
                 <Title1>{{ showing.airing.series.name }}</Title1>
                 <Title2>{%  if not showing.airing.name == "None" %}{{ showing.airing.name }}{%  endif %}</Title2>
-                <Description>{{ showing.airing.description }}</Description>
+                <Description>{% if not showing.airing.description %}{% if showing.airing.short_description %}{{ showing.airing.short_description }}{% else %}{% if showing.airing.series.description %}{{ showing.airing.series.description }}{% endif %}{% endif %}{% else %}{% if showing.airing.description %}{{ showing.airing.description }}{% else %}No showing.airing description available{% endif %}{% endif %}</Description>
             </Program>
         {%  endfor %}
     {% endfor %}
